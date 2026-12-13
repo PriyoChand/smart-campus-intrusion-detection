@@ -1,5 +1,6 @@
 {
-  "model": "XGBoost",
+  "dataset": "edge_iiotset",
+  "model": "xgboost",
   "num_features": 40,
   "num_cols": [
     "arp.opcode",
@@ -64,10 +65,12 @@
   ],
   "multiclass_accuracy": 0.9086,
   "macro_f1": 0.9119,
+  "weighted_f1": 0.9097,
   "binary_accuracy": 0.9968,
   "binary_f1": 0.998,
   "soc_gate": {
     "min_confidence_pct": 50.0,
     "max_entropy_bits": 2.5
-  }
+  },
+  "quality_gate_passed": true
 }

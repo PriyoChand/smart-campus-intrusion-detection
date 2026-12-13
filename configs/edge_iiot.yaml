@@ -1,0 +1,96 @@
+dataset_name: "edge_iiotset"
+
+data:
+  raw_path: "data/raw/ML-EdgeIIoT-dataset.csv"
+  processed_path: "data/processed/edge_iiot_engineered.parquet"
+  test_size: 0.20
+  random_state: 42
+  cv_folds: 5
+
+features:
+  inactive_tokens: ["0", "0.0", "-", ";", "?", "None", "nan", "NaN", ""]
+  raw_text_cols:
+    - "http.file_data"
+    - "http.request.full_uri"
+    - "http.request.uri.query"
+    - "tcp.options"
+    - "tcp.payload"
+    - "mqtt.msg"
+  port_cols:
+    - "tcp.dstport"
+    - "udp.port"
+  drop_cols:
+    # Leakage & capture counters
+    - "frame.time"
+    - "ip.src_host"
+    - "ip.dst_host"
+    - "arp.src.proto_ipv4"
+    - "arp.dst.proto_ipv4"
+    - "icmp.transmit_timestamp"
+    - "udp.stream"
+    - "tcp.seq"
+    # Raw source port (dstport & udp.port are dropped after bucketing)
+    - "tcp.srcport"
+    # Zero-variance columns
+    - "icmp.unused"
+    - "http.tls_port"
+    - "dns.qry.type"
+    - "dns.retransmit_request_in"
+    - "mqtt.msg_decoded_as"
+    - "mbtcp.len"
+    - "mbtcp.trans_id"
+    - "mbtcp.unit_id"
+    # Exact collinear MQTT clones (r = 1.00)
+    - "mqtt.msgtype"
+    - "mqtt.conflag.cleansess"
+    - "mqtt.conflags"
+    - "mqtt.proto_len"
+  cat_cols:
+    - "http.request.method"
+    - "http.referer"
+    - "http.request.version"
+    - "dns.qry.name.len"
+    - "mqtt.conack.flags"
+    - "mqtt.protoname"
+    - "mqtt.topic"
+  target_col: "Attack_type"
+  binary_target_col: "Attack_label"
+  normal_class: "Normal"
+
+model:
+  champion: "xgboost"
+  xgboost:
+    n_estimators: 200
+    max_depth: 8
+    learning_rate: 0.1
+    eval_metric: "mlogloss"
+    n_jobs: -1
+  lightgbm:
+    n_estimators: 200
+    learning_rate: 0.05
+    verbose: -1
+    n_jobs: -1
+  random_forest:
+    n_estimators: 200
+    n_jobs: -1
+
+soc_gate:
+  min_confidence_pct: 50.0
+  max_entropy_bits: 2.5
+
+quality_gates:
+  min_macro_f1: 0.90
+  min_binary_f1: 0.96
+
+artifacts:
+  dir: "models"
+  pipeline_path: "models/ids_pipeline.joblib"
+  encoder_path: "models/label_encoder.joblib"
+  metrics_path: "models/metrics.json"
+  confusion_matrix_path: "models/confusion_matrix.png"
+
+mlflow:
+  repo_owner: "PriyoChand"
+  repo_name: "smart-campus-intrusion-detection"
+  experiment_name: "edge-iiotset-v1"
+  registered_model_name: "smart-campus-ids-xgb"
