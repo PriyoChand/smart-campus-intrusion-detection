@@ -1,0 +1,110 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python -m src.preprocess --config configs/edge_iiot.yaml
+    deps:
+    - path: configs/edge_iiot.yaml
+      hash: md5
+      md5: 235059e1301cb0a67f079be86741b205
+      size: 2323
+    - path: data/raw/ML-EdgeIIoT-dataset.csv
+      hash: md5
+      md5: 98d3acb043cd6b12050abdd085c464cd
+      size: 82184390
+    - path: src/config.py
+      hash: md5
+      md5: f06709eec786f5106236917e721aef21
+      size: 902
+    - path: src/features.py
+      hash: md5
+      md5: 39723b6205aca90a0ddcd39bce4f0664
+      size: 3076
+    - path: src/preprocess.py
+      hash: md5
+      md5: 2d8daead3733ccf1d395c1c5180316d4
+      size: 1573
+    outs:
+    - path: data/processed/edge_iiot_engineered.parquet
+      hash: md5
+      md5: 1e14ec57b66637fa4c5ab00799ad1e7d
+      size: 2309347
+  train:
+    cmd: python -m src.train --config configs/edge_iiot.yaml
+    deps:
+    - path: configs/edge_iiot.yaml
+      hash: md5
+      md5: 235059e1301cb0a67f079be86741b205
+      size: 2323
+    - path: data/processed/edge_iiot_engineered.parquet
+      hash: md5
+      md5: 1e14ec57b66637fa4c5ab00799ad1e7d
+      size: 2309347
+    - path: src/config.py
+      hash: md5
+      md5: f06709eec786f5106236917e721aef21
+      size: 902
+    - path: src/features.py
+      hash: md5
+      md5: 39723b6205aca90a0ddcd39bce4f0664
+      size: 3076
+    - path: src/train.py
+      hash: md5
+      md5: 27eeb88074327f7c541dbdee461b8ee1
+      size: 4691
+    outs:
+    - path: models/cv_metrics.json
+      hash: md5
+      md5: bcce072ceca40be6accdb59219b01833
+      size: 82
+    - path: models/ids_pipeline.joblib
+      hash: md5
+      md5: de65447a394d575ff1647f0f2eda4ad7
+      size: 3152711
+    - path: models/label_encoder.joblib
+      hash: md5
+      md5: ea71cbe546803c766edb6ec5f1863a21
+      size: 447
+  evaluate:
+    cmd: python -m src.evaluate --config configs/edge_iiot.yaml
+    deps:
+    - path: configs/edge_iiot.yaml
+      hash: md5
+      md5: 235059e1301cb0a67f079be86741b205
+      size: 2323
+    - path: data/processed/edge_iiot_engineered.parquet
+      hash: md5
+      md5: 1e14ec57b66637fa4c5ab00799ad1e7d
+      size: 2309347
+    - path: models/cv_metrics.json
+      hash: md5
+      md5: bcce072ceca40be6accdb59219b01833
+      size: 82
+    - path: models/ids_pipeline.joblib
+      hash: md5
+      md5: de65447a394d575ff1647f0f2eda4ad7
+      size: 3152711
+    - path: models/label_encoder.joblib
+      hash: md5
+      md5: ea71cbe546803c766edb6ec5f1863a21
+      size: 447
+    - path: src/config.py
+      hash: md5
+      md5: f06709eec786f5106236917e721aef21
+      size: 902
+    - path: src/evaluate.py
+      hash: md5
+      md5: 7cad2ebe0a89ef90ccdf88c1f95f565b
+      size: 6413
+    - path: src/features.py
+      hash: md5
+      md5: 39723b6205aca90a0ddcd39bce4f0664
+      size: 3076
+    outs:
+    - path: models/confusion_matrix.png
+      hash: md5
+      md5: 52d143f4a0033719e93518af8abe6391
+      size: 200581
+    - path: models/metrics.json
+      hash: md5
+      md5: 70d40c09826b6de843640474f2289816
+      size: 1692

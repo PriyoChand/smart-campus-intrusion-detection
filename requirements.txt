@@ -24,6 +24,7 @@ plotly
 # MLOps, Versioning & Config
 dvc
 dagshub
+mlflow
 python-dotenv
 PyYAML
 tqdm

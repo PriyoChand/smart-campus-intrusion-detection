@@ -79,6 +79,11 @@ def log_to_mlflow(cfg: dict[str, Any], metrics: dict[str, Any], pipeline, gate_p
             mlflow.sklearn.log_model(
                 sk_model=pipeline,
                 artifact_path="ids_pipeline",
+                skops_trusted_types=[
+                 "numpy.dtype",
+                 "xgboost.core.Booster",
+                 "xgboost.sklearn.XGBClassifier",
+             ],
                 registered_model_name=mlflow_cfg["registered_model_name"],
             )
             print(f"Registered model to MLflow: {mlflow_cfg['registered_model_name']}")

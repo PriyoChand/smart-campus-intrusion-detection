@@ -72,5 +72,8 @@
     "min_confidence_pct": 50.0,
     "max_entropy_bits": 2.5
   },
+  "cv_folds": 5,
+  "cv_macro_f1_mean": 0.9117,
+  "cv_macro_f1_std": 0.0014,
   "quality_gate_passed": true
 }
