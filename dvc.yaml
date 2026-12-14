@@ -1,0 +1,44 @@
+stages:
+  preprocess:
+    cmd: python -m src.preprocess --config configs/edge_iiot.yaml
+    deps:
+      - data/raw/ML-EdgeIIoT-dataset.csv
+      - configs/edge_iiot.yaml
+      - src/config.py
+      - src/features.py
+      - src/preprocess.py
+    outs:
+      - data/processed/edge_iiot_engineered.parquet
+
+  train:
+    cmd: python -m src.train --config configs/edge_iiot.yaml
+    deps:
+      - data/processed/edge_iiot_engineered.parquet
+      - configs/edge_iiot.yaml
+      - src/config.py
+      - src/features.py
+      - src/train.py
+    outs:
+      - models/ids_pipeline.joblib
+      - models/label_encoder.joblib
+    metrics:
+      - models/cv_metrics.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m src.evaluate --config configs/edge_iiot.yaml
+    deps:
+      - data/processed/edge_iiot_engineered.parquet
+      - models/ids_pipeline.joblib
+      - models/label_encoder.joblib
+      - models/cv_metrics.json
+      - configs/edge_iiot.yaml
+      - src/config.py
+      - src/features.py
+      - src/evaluate.py
+    outs:
+      - models/confusion_matrix.png:
+          cache: false
+    metrics:
+      - models/metrics.json:
+          cache: false
