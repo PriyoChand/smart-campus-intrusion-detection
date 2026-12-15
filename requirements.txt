@@ -32,6 +32,7 @@ tqdm
 # Backend API & Dashboard
 fastapi
 uvicorn[standard]
+prometheus-client
 pydantic
 pydantic-settings
 python-multipart
