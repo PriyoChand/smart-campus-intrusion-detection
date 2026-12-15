@@ -37,7 +37,7 @@ pydantic
 pydantic-settings
 python-multipart
 streamlit
-
+requests
 # Network Packet Analysis & Testing
 scapy
 pytest
