@@ -1,0 +1,5 @@
+{
+  "cv_folds": 5,
+  "cv_macro_f1_mean": 0.5849,
+  "cv_macro_f1_std": 0.0085
+}

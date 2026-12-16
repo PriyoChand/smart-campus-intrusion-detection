@@ -42,3 +42,46 @@ stages:
     metrics:
       - models/metrics.json:
           cache: false
+  unsw_preprocess:
+    cmd: python -m src.preprocess --config configs/unsw_nb15.yaml
+    deps:
+      - data/raw/UNSW_NB15_combined.csv
+      - configs/unsw_nb15.yaml
+      - src/config.py
+      - src/features.py
+      - src/preprocess.py
+    outs:
+      - data/processed/unsw_nb15_processed.parquet
+
+  unsw_train:
+    cmd: python -m src.train --config configs/unsw_nb15.yaml
+    deps:
+      - data/processed/unsw_nb15_processed.parquet
+      - configs/unsw_nb15.yaml
+      - src/config.py
+      - src/features.py
+      - src/train.py
+    outs:
+      - models/unsw_nb15/ids_pipeline.joblib
+      - models/unsw_nb15/label_encoder.joblib
+    metrics:
+      - models/unsw_nb15/cv_metrics.json:
+          cache: false
+
+  unsw_evaluate:
+    cmd: python -m src.evaluate --config configs/unsw_nb15.yaml
+    deps:
+      - data/processed/unsw_nb15_processed.parquet
+      - models/unsw_nb15/ids_pipeline.joblib
+      - models/unsw_nb15/label_encoder.joblib
+      - models/unsw_nb15/cv_metrics.json
+      - configs/unsw_nb15.yaml
+      - src/config.py
+      - src/features.py
+      - src/evaluate.py
+    outs:
+      - models/unsw_nb15/confusion_matrix.png:
+          cache: false
+    metrics:
+      - models/unsw_nb15/metrics.json:
+          cache: false
