@@ -1,0 +1,62 @@
+dataset_name: "unsw_nb15"
+
+data:
+  raw_path: "data/raw/UNSW_NB15_combined.csv"
+  processed_path: "data/processed/unsw_nb15_processed.parquet"
+  test_size: 0.20
+  random_state: 42
+  cv_folds: 5
+
+features:
+  inactive_tokens: ["-", "0", "0.0", ";", "?", "None", "nan", "NaN", ""]
+  raw_text_cols: []
+  port_cols: []
+  drop_cols:
+    # Sequential row index (fatal leakage if kept)
+    - "id"
+  cat_cols:
+    - "proto"
+    - "service"
+    - "state"
+  target_col: "attack_cat"
+  binary_target_col: "label"
+  normal_class: "Normal"
+
+model:
+  champion: "xgboost"
+  xgboost:
+    n_estimators: 200
+    max_depth: 8
+    learning_rate: 0.1
+    eval_metric: "mlogloss"
+    n_jobs: -1
+  lightgbm:
+    n_estimators: 200
+    learning_rate: 0.05
+    verbose: -1
+    n_jobs: -1
+  random_forest:
+    n_estimators: 200
+    n_jobs: -1
+
+soc_gate:
+  min_confidence_pct: 50.0
+  max_entropy_bits: 2.5
+
+quality_gates:
+  # Calibrated to leak-free deduplicated UNSW-NB15 holdout (0.5716 Macro F1 / 0.9186 Binary F1)
+  min_macro_f1: 0.55
+  min_binary_f1: 0.90
+
+artifacts:
+  dir: "models/unsw_nb15"
+  pipeline_path: "models/unsw_nb15/ids_pipeline.joblib"
+  encoder_path: "models/unsw_nb15/label_encoder.joblib"
+  metrics_path: "models/unsw_nb15/metrics.json"
+  confusion_matrix_path: "models/unsw_nb15/confusion_matrix.png"
+
+mlflow:
+  repo_owner: "PriyoChand"
+  repo_name: "smart-campus-intrusion-detection"
+  experiment_name: "unsw-nb15-v1"
+  registered_model_name: "unsw-nb15-baseline-xgb"

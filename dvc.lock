@@ -93,8 +93,8 @@ stages:
       size: 902
     - path: src/evaluate.py
       hash: md5
-      md5: 7cad2ebe0a89ef90ccdf88c1f95f565b
-      size: 6413
+      md5: 4802b5aef8fdfc99e91c2b5db7d2bb18
+      size: 6595
     - path: src/features.py
       hash: md5
       md5: 39723b6205aca90a0ddcd39bce4f0664
@@ -108,3 +108,111 @@ stages:
       hash: md5
       md5: 70d40c09826b6de843640474f2289816
       size: 1692
+  unsw_preprocess:
+    cmd: python -m src.preprocess --config configs/unsw_nb15.yaml
+    deps:
+    - path: configs/unsw_nb15.yaml
+      hash: md5
+      md5: ce6231394d5d605fe62306ce9be1ee22
+      size: 1522
+    - path: data/raw/UNSW_NB15_combined.csv
+      hash: md5
+      md5: dc0166c69a670ac28af7cf1a8bbde637
+      size: 49475136
+    - path: src/config.py
+      hash: md5
+      md5: f06709eec786f5106236917e721aef21
+      size: 902
+    - path: src/features.py
+      hash: md5
+      md5: 39723b6205aca90a0ddcd39bce4f0664
+      size: 3076
+    - path: src/preprocess.py
+      hash: md5
+      md5: 2d8daead3733ccf1d395c1c5180316d4
+      size: 1573
+    outs:
+    - path: data/processed/unsw_nb15_processed.parquet
+      hash: md5
+      md5: e987c3ca112dd899c7ab2d1fba508fa0
+      size: 16404076
+  unsw_train:
+    cmd: python -m src.train --config configs/unsw_nb15.yaml
+    deps:
+    - path: configs/unsw_nb15.yaml
+      hash: md5
+      md5: ce6231394d5d605fe62306ce9be1ee22
+      size: 1522
+    - path: data/processed/unsw_nb15_processed.parquet
+      hash: md5
+      md5: e987c3ca112dd899c7ab2d1fba508fa0
+      size: 16404076
+    - path: src/config.py
+      hash: md5
+      md5: f06709eec786f5106236917e721aef21
+      size: 902
+    - path: src/features.py
+      hash: md5
+      md5: 39723b6205aca90a0ddcd39bce4f0664
+      size: 3076
+    - path: src/train.py
+      hash: md5
+      md5: 27eeb88074327f7c541dbdee461b8ee1
+      size: 4691
+    outs:
+    - path: models/unsw_nb15/cv_metrics.json
+      hash: md5
+      md5: f81c0aacf7f92cad98e94d985b7079ef
+      size: 82
+    - path: models/unsw_nb15/ids_pipeline.joblib
+      hash: md5
+      md5: 688a46c36b69f2d619114d044e97d236
+      size: 4275716
+    - path: models/unsw_nb15/label_encoder.joblib
+      hash: md5
+      md5: 0ef495a69971b409e8bf99b0f3e9eb9c
+      size: 396
+  unsw_evaluate:
+    cmd: python -m src.evaluate --config configs/unsw_nb15.yaml
+    deps:
+    - path: configs/unsw_nb15.yaml
+      hash: md5
+      md5: ce6231394d5d605fe62306ce9be1ee22
+      size: 1522
+    - path: data/processed/unsw_nb15_processed.parquet
+      hash: md5
+      md5: e987c3ca112dd899c7ab2d1fba508fa0
+      size: 16404076
+    - path: models/unsw_nb15/cv_metrics.json
+      hash: md5
+      md5: f81c0aacf7f92cad98e94d985b7079ef
+      size: 82
+    - path: models/unsw_nb15/ids_pipeline.joblib
+      hash: md5
+      md5: 688a46c36b69f2d619114d044e97d236
+      size: 4275716
+    - path: models/unsw_nb15/label_encoder.joblib
+      hash: md5
+      md5: 0ef495a69971b409e8bf99b0f3e9eb9c
+      size: 396
+    - path: src/config.py
+      hash: md5
+      md5: f06709eec786f5106236917e721aef21
+      size: 902
+    - path: src/evaluate.py
+      hash: md5
+      md5: 4802b5aef8fdfc99e91c2b5db7d2bb18
+      size: 6595
+    - path: src/features.py
+      hash: md5
+      md5: 39723b6205aca90a0ddcd39bce4f0664
+      size: 3076
+    outs:
+    - path: models/unsw_nb15/confusion_matrix.png
+      hash: md5
+      md5: 2cd640d93a265bb363645b37746eaa7e
+      size: 128229
+    - path: models/unsw_nb15/metrics.json
+      hash: md5
+      md5: 4ee8e6d2d499c4ddcce5a06b671081ec
+      size: 1336
